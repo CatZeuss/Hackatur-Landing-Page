@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <link rel="icon" href="https://zeuss.b-cdn.net/hackatur/static/img/favicon.ico" />
+  <meta property="og:title" content="Hackatur" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="O Hackatur é um movimento inovador que combina tecnologia, inovação e turismo sustentável para transformar a experiência turística em Alter do Chão, na região do Tapajós e na Amazônia." />
+  <meta name="description" content="O Hackatur é um movimento inovador que combina tecnologia, inovação e turismo sustentável para transformar a experiência turística em Alter do Chão, na região do Tapajós e na Amazônia." />
+  <meta property="og:image" content="https://zeuss.b-cdn.net/hackatur/static/img/hlfa.png" />
+  <meta property="og:url" content="https://hackatur.org/" />
+  <meta property="og:site_name" content="Hackatur" />
+  <meta name="author"          content="Hackatur Team" />
+  <meta name="keywords" content="software, tech, technology, e-commerce, commerce, startup, entrepreneurship, apps, websites, systems" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  {# noindex #}
+  <meta name="robots" content="noindex, nofollow">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const deviceWidth = window.innerWidth;
+      const viewport = document.querySelector('meta[name="viewport"]');
+
+      if (deviceWidth < 900) {
+        // Si el ancho del dispositivo es menor a 700px, forzamos un ajuste
+        const scale = deviceWidth / 700; // Escala para ajustar el contenido a 700px
+        viewport.setAttribute("content", `width=700, initial-scale=${scale}, maximum-scale=${scale}, user-scalable=no`);
+      } else {
+        // Para dispositivos más anchos, mantenemos la vista normal
+        viewport.setAttribute("content", "width=device-width, initial-scale=1, user-scalable=no");
+      }
+    });
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context" : "https://schema.org",
+      "@type" : "WebSite",
+      "name" : "Hackatur",
+      "alternateName": ["HT", "Hackatur", "Hacka Tur", "hackatur.org", "Hacka-Tur"],
+      "url" : "https://hackatur.org"
+    }
+  </script>
+  <title>Hackatur</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://icons.getbootstrap.com/assets/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <meta name="apple-touch-icon" content="https://zeuss.b-cdn.net/hackatur/static/img/favicon.ico">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3/animate.min.css" />
+  <script src="https://kit.fontawesome.com/180fe3e091.js" crossorigin="anonymous"></script>
+  <style>
+    #navbar-link {
+      cursor: pointer;
+    }
+    #button-contact-us {
+      cursor: pointer;
+    }
+    
+  </style>
+</head>
+<body>
+    <div id="navbar-sup">
+        <img id="logo-heading" onclick="window.location.href='';" src="https://zeuss.b-cdn.net/hackatur/static/img/Logo Hackatur Condensed.png" alt="Hackatur Logo">
+        <div id="navbar-link" onclick="window.location.href='#sobre'">Sobre</div>
+        <div id="navbar-link" onclick="window.location.href='#objetivos'">Objetivos</div>
+        <div id="navbar-link" onclick="window.location.href='#parceiros'">Parceiros</div>
+        <div id="navbar-link" onclick="window.location.href='#contato'">Contato</div>
+        <div class="btn-header" id="button-contact-us" onclick="window.open('https://wa.me/5593984010771', '_blank');" style="position:relative">
+        <img id="star-icon" style="position: absolute !important;top: -10px !important;left: -10px !important;width: 35px !important;height: 35px !important;z-index: 1 !important; pointer-events: none !important;transition: all 0.3s ease !important;" class="button-with-icon" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon">
+          Junte-se ao Hackatur!
+          <img id="star-icon" style="position: absolute !important;bottom: -5px !important;right: -5px !important;width: 25px !important;height: 25px !important;z-index: 1 !important; pointer-events: none !important;transition: all 0.3s ease !important;" class="button-with-icon" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon 2">
+        </div>
+        <div class="menu-drawer" onclick="openDrawer()"><i class="fa-solid fa-bars"></i></div>
+    </div>
+
+
+    <div id="overlay" onclick="closeDrawer()"></div>
+    <div id="side-panel">
+        <img id="logo-heading" onclick="window.location.href='';" src="https://zeuss.b-cdn.net/hackatur/static/img/Logo Hackatur Condensed.png" alt="Hackatur Logo">
+        <div class="close-btn" onclick="closeDrawer()"><i class="fa-solid fa-xmark"></i></div>
+        <ul class="menu-options">
+            <li><a href="#sobre" onclick="closeDrawer()">Sobre</a></li>
+            <li><a href="#objetivos" onclick="closeDrawer()">Objetivos</a></li>
+            <li><a href="#parceiros" onclick="closeDrawer()">Parceiros</a></li>
+            <li><a href="#contato" onclick="closeDrawer()">Contato</a></li>
+        </ul>
+        <div id="button-contact-us" onclick="window.open('https://wa.me/5593984010771', '_blank');" style="position:relative; margin:auto; font-size: 50px">
+          <img id="star-icon" style="position: absolute !important;top: -10px !important;left: -10px !important;width: 35px !important;height: 35px !important;z-index: 1 !important; pointer-events: none !important;transition: all 0.3s ease !important;" class="button-with-icon" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon">
+          Junte-se ao Hackatur!
+          <img id="star-icon" style="position: absolute !important;bottom: -5px !important;right: -5px !important;width: 25px !important;height: 25px !important;z-index: 1 !important; pointer-events: none !important;transition: all 0.3s ease !important;" class="button-with-icon" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon 2">
+        </div>
+    </div>
+
+    <div id="header-area">
+      <img class="header-image" src="https://zeuss.b-cdn.net/hackatur/static/img/header-img.png">
+      <img class="illustration-header" src="https://zeuss.b-cdn.net/hackatur/static/img/muiraq-detalhe.png">
+      <h2 class="subtitle-header">Unindo mentes brilhantes e tecnologias de ponta para soluções e estratégias.</h2><br>
+      <div class="buttons-group">
+        <div id="button-contact-us" class="btn-header-2" onclick="window.location.href='#sobre'" style="position:relative; margin-left:50px; margin-right: 0px; z-index:0 !important;">
+          <img id="star-icon" style="position: absolute !important;top: -10px !important;left: -10px !important;width: 35px !important;height: 35px !important;z-index: -1 !important; pointer-events: none !important;transition: all 0.3s ease !important;" class="button-with-icon" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon">
+            Saiba Mais
+            <img id="star-icon" style="position: absolute !important;bottom: -5px !important;right: -5px !important;width: 25px !important;height: 25px !important;z-index: -1 !important; pointer-events: none !important;transition: all 0.3s ease !important;" class="button-with-icon" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon 2">
+        </div>
+        <div id="button-contact-us-blue" onclick="window.open('https://wa.me/5593984010771', '_blank');" style="margin-left:50px;">
+          Contate-nos
+        </div>
+      </div>
+    </div>
+    <div class="divider" id="sobre">
+      <img class="star" width="50px" height="50px" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png">
+      <h1>Sobre o Hackatur</h1>
+      <img class="circuits-divider" src="https://zeuss.b-cdn.net/hackatur/static/img/circuitswhite.png">
+    </div>
+    <div class="section">
+      <h1 class="title-section">O que é o Hackatur?</h1>
+      <p class="paragraph" id="par-sobre" style="width:40%; float: left; margin-bottom:100px;">
+      O <b>Hackatur</b> é um movimento de <b>Inovação</b> que integra <b>jovens, entusiastas, startups</b> e <b>ações</b> ao Mercado e suas necessidades, de forma sustentável, <b>para transformar os negócios na Amazônia</b>.<br>
+      Por meio de <b>eventos e ações sociais</b>, reunimos <b>projetos inovadores</b>, dando oportunidade aos <b>talentos locais</b> e, com foco nas <b>demandas existentes</b>.
+      Mantemos em nosso "guarda-chuva" <b>dezenas de projetos inovadores</b>, <b>startups</b> e queremos alcançar mais pessoas, <b>levando soluções e desenvolvimento sustentável</b>.
+      </p>
+      <img class="image-aligned-right" src="https://zeuss.b-cdn.net/hackatur/static/img/alter-photo.png">
+      <img id="star-icon" class="star-image-aligned-right-sobreid-0" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon 2">
+      <img id="star-icon" class="star-image-aligned-right-sobreid-1" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png" alt="Star Icon 2">
+      <img class="divider-img" src="https://zeuss.b-cdn.net/hackatur/static/img/circuitsblue.png">
+      <div class="team-image">
+        <div class="image-overlay-left"></div>
+        <img class="image-exh" src="https://zeuss.b-cdn.net/hackatur/static/img/equipe.png">
+        <div class="image-overlay-right">
+          <h3 class="team-image-text">O <b>Hackatur</b> foi fundado no 25 de maio de 2024, em Alter do Chão, graças a um audacioso sonho de um empreendedor chamado <b>Ivo Oliveira</b>. 
+          O sonho era <b>unir Tecnologia & Inovação</b> com o <b>Turismo regional</b>, buscando soluções para a comunidade.</h3>
+        </div>
+      </div>
+      <div class="user-presentation">
+        <div class="circle" style="width:210px; height:210px; left:-90px; bottom:-50px;"></div>
+        <div class="circle" style="width:100px; height:100px; left: 200px; top:-10px;"></div>
+        <div class="circle" style="width:70px; height:70px; left: 50%; bottom:10px;"></div>
+        <div class="circle" style="width:70px; height:70px; right:100px; top:50px;"></div>
+        <div class="circle" style="width:210px; height:210px; right:0px; bottom:-105px;"></div>
+        <div class="user">
+          <img class="user-photo" src="https://zeuss.b-cdn.net/hackatur/static/img/ivo-pfp.png">
+          <div class="user-texts">
+            <h1 class="user-name">Idealizador do Hackatur</h1>
+            <p class="paragraph" id="user-body" style="margin:10px; margin-right:60px; font-size:25px; font-weight:1px; font-style='normal'">Empreendedor, CEO das <b>Pousadas Casa Do Ivo</b>, CEO da <b>RioHacks Soluções de Negócios</b>, presidente da <b>AETHA (Associação dos Empreendedores do Turismo de Alter do Chão)</b> e membro da <b>Rede Riba (Rede de Inovação do Baixo Amazonas)</b>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials">
+        <h1 class="title-section-item-testimonials" style="margin-top:50px;margin-bottom:50px;">O que outros dizem sobre o Hackatur</h1>
+        <div class="big-badge">
+          <img class="illustration-testimonial" src="https://zeuss.b-cdn.net/hackatur/static/img/semente.png">
+          <h1 class="testimonial">“Estamos vendo aqui uma <b>semente sendo plantada</b>”</h1>
+          <p class="paragraph" style="color:#5656bf;font-style:italic; text-align: center;margin: auto;width: 50%; font-weight:500;margin-top:30px; text-decoration:none;"><a href="https://o-boto.com/blog/tempo-das-aguas-alternativas-para-o-turismo-de-alter" target="_blank">-Susan Gerber-Barata, jornal O Boto</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="divider" style="margin-top:350px" id="objetivos">
+      <img class="star" width="50px" height="50px" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png">
+      <h1>Objetivos e Impacto</h1>
+      <img class="circuits-divider" src="https://zeuss.b-cdn.net/hackatur/static/img/circuitswhite.png">
+    </div>
+    <div class="section">
+      <h1 class="title-section">Nossos Objetivos</h1>
+      <img class="image-aligned-right" id="illust-metas" style="width:40%" src="https://zeuss.b-cdn.net/hackatur/static/img/Objetivo.png">
+      <div class="cards" id="cards-objectives">
+        <div class="card-objective">
+          <div class="header-card">
+            <img class="icon-card" src="https://zeuss.b-cdn.net/hackatur/static/img/Ideia_icone.png">
+            <h3 class="header-title-card">Soluções Tecnológicas Sustentáveis para os Negócios</h3>
+          </div>
+          <div class="body-card">
+              <ul>
+                <li class="paragraph" style="margin-left:0px"> <b>Desenvolver</b> e implementar inovações tecnológicas que ofereçam mais agilidade e eficiência, com a valorização das pessoas.</li>
+                <li class="paragraph" style="margin-left:0px"> <b>Promover</b> a criação de ideias e modelos de negócio que são inovadores para a região.</li>
+              </ul>
+          </div>
+        </div>
+        <div class="card-objective">
+          <div class="header-card">
+            <img class="icon-card" src="https://zeuss.b-cdn.net/hackatur/static/img/Crescimento_icone.png">
+            <h3 class="header-title-card">Empoderamento Econômico Local</h3>
+          </div>
+          <div class="body-card">
+              <ul>
+                <li class="paragraph" style="margin-left:0px"> <b>Fortalecer</b> a economia local ao gerar novas oportunidades de emprego e apoiar o desenvolvimento de startups e empreendedores da região.</li>
+                <li class="paragraph" style="margin-left:0px"> <b>Capacitar</b> a comunidade com habilidades tecnológicas e oportunidades de inovação, para que possam contribuir ativamente para negócios locais.</li>
+              </ul>
+          </div>
+        </div>
+      </div>
+      <div class="cards" id="cards-objectives" style="margin-top:50px;">
+        <div class="card-objective">
+          <div class="header-card">
+            <img class="icon-card" src="https://zeuss.b-cdn.net/hackatur/static/img/Naturez_icone.png">
+            <h3 class="header-title-card">Priorizar as Pessoas Envolvidas</h3>
+          </div>
+          <div class="body-card">
+              <ul>
+                <li class="paragraph" style="margin-left:0px"> <b>Humanizar</b> os processos de desenvolvimento e atendimento dos negócios locais, trazendo a inclusão de todas as formas.</li>
+                <li class="paragraph" style="margin-left:0px"> <b>Trabalhar</b> na busca de alternativas para atender as demandas do Mercado, de forma a gerar oportunidades para todos.
+                </li>
+              </ul>
+          </div>
+        </div>
+        <img class="image-gallery" src="https://zeuss.b-cdn.net/hackatur/static/img/gallery.png">
+        <img class="overlay" src="https://zeuss.b-cdn.net/hackatur/static/img/circuits-overlay.png">
+      </div>
+    </div>
+    <div class="section">
+      <h1 class="title-section" style="margin-top:100px;">Nosso Impacto</h1>
+      <p class="paragraph" id="par-objetivos" style="width:50%; float: left; margin-bottom:20px;">
+      Desde sua criação, o <b>Hackatur</b> tem gerado transformações <b>inclusivas</b>, impactando diretamente a <b>economia</b>, <b>negócios locais e a comunidade</b>, gerando <b>oportunidades de emprego</b> e <b>renda</b> com o surgimento de <b>grandes ideias</b>.</p>
+      <img class="image-aligned-right" id="illust-impacts" style="width:40%;height:auto;margin-top:100px;" src="https://zeuss.b-cdn.net/hackatur/static/img/economia-illustration.png">
+      <div class="cards" id="cards-impacts" style="margin-top: 30px">
+        <div class="card-impacts">
+          <img class="icon-impacts" src="https://zeuss.b-cdn.net/hackatur/static/img/foguete_icone.png">
+          <div class="number-impacts">
+            16
+          </div>
+          <div class="attribute-impacts">
+            Startups envolvidas
+          </div>
+        </div>
+        <div class="card-impacts" id="to-hidden-2">
+          <img class="icon-impacts" src="https://zeuss.b-cdn.net/hackatur/static/img/empregos_icone.png">
+          <div class="number-impacts">
+            108
+          </div>
+          <div class="attribute-impacts">
+            Oportunidades geradas
+          </div>
+        </div>
+        <div class="card-impacts">
+          <img class="icon-impacts" src="https://zeuss.b-cdn.net/hackatur/static/img/pessoas_icone.png">
+          <div class="number-impacts">
+            168
+          </div>
+          <div class="attribute-impacts">
+            Participantes diretos
+          </div>
+        </div>
+        <div class="card-impacts" id="to-hidden-1" style="opacity:0">
+          <div class="number-impacts">
+            0
+          </div>
+          <div class="attribute-impacts">
+            attrTest
+          </div>
+        </div>
+        <div class="card-impacts" id="to-hidden-2" style="opacity:0">
+          <div class="number-impacts">
+            0
+          </div>
+          <div class="attribute-impacts">
+            attrTest
+          </div>
+        </div>
+      </div>
+      <div class="cards" id="cards-impacts-2" style="display:none;">
+      <div class="card-impacts">
+          <img class="icon-impacts" src="https://zeuss.b-cdn.net/hackatur/static/img/empregos_icone.png">
+          <div class="number-impacts">
+            108
+          </div>
+          <div class="attribute-impacts">
+            Oportunidades geradas
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider" id="parceiros">
+      <img class="star" width="50px" height="50px" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png">
+      <h1>Nossos Parceiros</h1>
+      <img class="circuits-divider" src="https://zeuss.b-cdn.net/hackatur/static/img/circuitswhite.png">
+    </div>
+    <div class="section">
+      <div class="cards" id="cards-impacts">
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/riohacks-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Startup focada no desenvolvimento de software a medida para impulsionar seu negócio.</p>
+          <div class="button-card" onclick="window.open('https://riohacks.com.br', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/lenilson-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Presidente dos Jovens Advogados OAB, Subseção Santarém/PA, Advogado.</p>
+          <div class="button-card" onclick="window.open('https://1afase.blogspot.com/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects" id="to-hidden-2">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/autseg-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">A Autseg fornece soluções em monitoramentoe automação patrimonial.</p>
+          <div class="button-card" onclick="window.open('https://www.instagram.com/autseg_santarem/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects" id="to-hidden-2">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/quipe-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Empresa de eventos esportivos e marketing.</p>
+          <div class="button-card" onclick="window.open('https://agenciaquipe.com/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+      </div>
+      <div class="cards" id="cards-impacts">
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/regulariza-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Empresa focada no âmbito de soluções imobiliárias em Santarém.</p>
+          <div class="button-card" onclick="window.open('https://www.instagram.com/dr.regularizaimoveis/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/ortoimagem-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Equipe especializada em ortopedia, neurocirurgia, anestesia, ultrassonografia e raios x.</p>
+          <div class="button-card" onclick="window.open('https://www.instagram.com/ortoimagem_vet/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects" id="to-hidden-2">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/dompet-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Clínica veterinária e pet shop localizado em Santarém.</p>
+          <div class="button-card" onclick="window.open('https://www.instagram.com/dompetsantarem/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects" id="to-hidden-2">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/lbin-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Incorporadora de Santarém que entrega empreendimentos inovadores, modernos, confortáveis e bem localizados.</p>
+          <div class="button-card" onclick="window.open('https://lbin.com.br/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" id="cards-projects" style="display:none;">
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/autseg-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">A Autseg fornece soluções em monitoramentoe automação patrimonial.</p>
+          <div class="button-card" onclick="window.open('https://www.instagram.com/autseg_santarem/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/quipe-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Empresa de eventos esportivos e marketing.</p>
+          <div class="button-card" onclick="window.open('https://agenciaquipe.com/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+      </div>
+
+      <div class="cards" id="cards-projects" style="display:none;">
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/dompet-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Clínica veterinária e pet shop localizado em Santarém.</p>
+          <div class="button-card" onclick="window.open('https://www.instagram.com/dompetsantarem/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+        <div class="card-projects">
+          <img class="logo-card" src="https://zeuss.b-cdn.net/hackatur/static/img/lbin-logo.png">
+          <p class="paragraph" style="margin:auto; font-family:'Questrial';font-size:20px; margin-bottom: 30px;">Incorporadora de Santarém que entrega empreendimentos inovadores, modernos, confortáveis e bem localizados.</p>
+          <div class="button-card" onclick="window.open('https://lbin.com.br/', '_blank');">
+            Saiba Mais
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="divider" id="contato" style="opacity:0">
+      <img class="star" width="50px" height="50px" src="https://zeuss.b-cdn.net/hackatur/static/img/star4white.png">
+      <h1>Contato</h1>
+      <img class="circuits-divider" src="https://zeuss.b-cdn.net/hackatur/static/img/circuitswhite.png">
+    </div>
+    <div class="section">
+      <div class="big-badge-not-skewed">
+        <h1 class="contact-us-title">
+          Participe deste Movimento!
+        </h1>
+        <img class="image-aligned-right" id="contact-illust" style="width:40%;height:auto;margin-top:10px;" src="https://zeuss.b-cdn.net/hackatur/static/img/contact-illustration.png">
+        <p class="contact-us-paragraph">
+        Quer <b>saber mais</b> sobre o Hackatur, <b>participar de futuras edições</b> ou <b>colaborar com nosso movimento</b>? Estamos a sua espera, seja você um <b>profissional de tecnologia, um empreendedor ou empresário,</b> ou apenas alguém <b>apaixonado pela Inovação</b>, precisamos conversar!
+        </p>
+        <div id="button-contact-us-blue-2" class="final-btn-blue" onclick="window.open('https://wa.me/5593984010771', '_blank');" style="margin-left:150px; font-size:25px; background: linear-gradient(to right, #02005d, #5759c4);">
+        <i class="fa-brands fa-whatsapp" style="margin-right:12px;"></i> Contate-nos
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer-area">
+        <img class="logo-footer" src="https://zeuss.b-cdn.net/hackatur/static/img/logo-hackatur-expanded.png">
+        <div class="columns-footer">
+          <div class="column">
+            <h2 style="font-family:'Raleway'; font-size:25px; color:#ffffff">Contate-nos em:</h2>
+            <h4 style="font-family: 'Roboto'; font-size:20px; color:#ffffff; font-weight:400;cursor:pointer;" onclick="window.open('https://wa.me/5593984010771', '_blank');"><i class="fa-brands fa-whatsapp"></i> -  (93) 98401-0771</h4>
+            <h4 style="font-family: 'Roboto'; font-size:20px; color:#ffffff; font-weight:400;cursor:pointer;" onclick="window.open('https://www.instagram.com/hackatur/', '_blank');"><i class="fa-brands fa-instagram"></i> -  @hackatur</h4>
+          </div>
+          <div class="column">
+            <h2 style="font-family:'Raleway'; font-size:25px; color:#ffffff">Encontre-nos em:</h2>
+            <h4 style="font-family: 'Roboto'; font-size:20px; color:#ffffff; font-weight:400;"><i class="fa-solid fa-location-dot"></i> -  Av. Mendonça Furtado, 2417, Aldeia, Santarém/PA</h4>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+    
+
+</body>
+</html>
+
